@@ -72,6 +72,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
     }
   }
 
+  Widget readOnlyInfo(String label, String value) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(label, style: TextStyle(color: Color(0xFF6B7094), fontSize: 13)),
+        SizedBox(height: 4),
+        Text(value, style: TextStyle(color: Color(0xFF0B0B1A), fontSize: 16)),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final user = context.watch<AuthProvider>().user;
@@ -81,37 +92,110 @@ class _ProfileScreenState extends State<ProfileScreen> {
       email = '${user.email}';
     }
 
-    return Scaffold(
-      appBar: AppBar(title: Text('Edit Profile')),
+        return Scaffold(
+      backgroundColor: Color(0xFFF4F5FF),
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        elevation: 0,
+        foregroundColor: Color(0xFF0B0B1A),
+        title: Text(
+          'AuthApp',
+          style: TextStyle(
+            color: Color(0xFF4F5BFF),
+            fontSize: 20,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ),
       body: SingleChildScrollView(
         padding: EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('Email: $email'),
-            Text('Date of birth: $dateOfBirth'),
-            TextField(
-              controller: firstNameController,
-              decoration: InputDecoration(labelText: 'First name'),
-            ),
-            TextField(
-              controller: lastNameController,
-              decoration: InputDecoration(labelText: 'Last name'),
-            ),
-            TextField(
-              controller: stateController,
-              decoration: InputDecoration(labelText: 'State'),
-            ),
-            TextField(
-              controller: countryController,
-              decoration: InputDecoration(labelText: 'Country'),
-            ),
-            SizedBox(height: 20),
-            ElevatedButton(
-              onPressed: saveProfile,
-              child: Text('Save'),
-            ),
-          ],
+        child: Container(
+          width: double.infinity,
+          padding: EdgeInsets.all(24),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(28),
+            boxShadow: [
+              BoxShadow(
+                color: Color(0x144F5BFF),
+                blurRadius: 20,
+                offset: Offset(0, 4),
+              ),
+            ],
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Edit Profile',
+                style: TextStyle(
+                  color: Color(0xFF0B0B1A),
+                  fontSize: 28,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              SizedBox(height: 6),
+              Text(
+                'Update your details below.',
+                style: TextStyle(color: Color(0xFF6B7094), fontSize: 14),
+              ),
+              SizedBox(height: 24),
+              readOnlyInfo('Email (cannot be changed)', email),
+              SizedBox(height: 12),
+              readOnlyInfo('Date of birth', dateOfBirth),
+              SizedBox(height: 8),
+              TextField(
+                controller: firstNameController,
+                decoration: InputDecoration(labelText: 'First name'),
+              ),
+              TextField(
+                controller: lastNameController,
+                decoration: InputDecoration(labelText: 'Last name'),
+              ),
+              TextField(
+                controller: stateController,
+                decoration: InputDecoration(labelText: 'State'),
+              ),
+              TextField(
+                controller: countryController,
+                decoration: InputDecoration(labelText: 'Country'),
+              ),
+              SizedBox(height: 28),
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: saveProfile,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Color(0xFF0B0B1A),
+                    foregroundColor: Colors.white,
+                    padding: EdgeInsets.symmetric(vertical: 14),
+                    shape: StadiumBorder(),
+                    textStyle: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  child: Text('Save'),
+                ),
+              ),
+              SizedBox(height: 12),
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: Color(0xFF0B0B1A),
+                    side: BorderSide(color: Color(0xFF0B0B1A)),
+                    padding: EdgeInsets.symmetric(vertical: 14),
+                    shape: StadiumBorder(),
+                  ),
+                  child: Text('Cancel'),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
